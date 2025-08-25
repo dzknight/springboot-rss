@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSONL File Viewer - Column Based with Database Save</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <h1>JSONL File Viewer - Column Based with Database Save</h1>
+
+        <!-- 파일 목록 섹션 -->
+        <div class="section">
+            <h3>파일 목록 (d:\data)</h3>
+            <ul id="fileList">로딩 중...</ul>
+        </div>
+
+        <!-- 컬럼 정보 섹션 -->
+        <div id="columnSection" class="section" style="display:none;">
+            <h3>컬럼 정보</h3>
+            <div class="stats" id="fileStats"></div>
+            <div id="columnInfo"></div>
+            <div style="margin: 10px 0;">
+                <button class="btn" onclick="loadStructuredData()">구조화된 데이터 보기</button>
+                <button class="btn btn-success" onclick="saveToDatabase()">데이터베이스에 저장</button>
+            </div>
+            <div id="saveResult" style="display:none; margin-top: 10px;"></div>
+        </div>
+
+        <!-- 데이터 테이블 섹션 -->
+        <div id="dataSection" class="section" style="display:none;">
+            <h3>데이터 테이블</h3>
+            <div class="column-filter">
+                <input type="text" id="searchInput" placeholder="검색어 입력..." onkeyup="filterTable()">
+                <select id="columnSelect" onchange="filterByColumn()">
+                    <option value="">모든 컬럼</option>
+                </select>
+                <button class="btn btn-secondary" onclick="exportData()">CSV 내보내기</button>
+            </div>
+            <div class="table-container">
+                <table id="dataTable"></table>
+            </div>
+        </div>
+
+        <!-- API 엔드포인트 섹션 -->
+        <div class="section">
+            <h3>API 엔드포인트</h3>
+            <ul>
+                <li><strong>GET /api/files/data</strong> - JSONL 파일 목록</li>
+                <li><strong>GET /api/files/data/{fileName}/columns</strong> - 컬럼 정보</li>
+                <li><strong>GET /api/files/data/{fileName}/structured</strong> - 구조화된 데이터</li>
+                <li><strong>POST /api/files/data/{fileName}/save-to-database</strong> - 데이터베이스 저장</li>
+            </ul>
+        </div>
+    </div>
+
+    <script th:src="@{/js/app.js}"></script>
+</body>
+</html>
